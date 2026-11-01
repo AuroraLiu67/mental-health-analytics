@@ -77,13 +77,20 @@ logs. Sensitive content remains governed by the database privacy setting.
 
 GitHub Actions runs on Python 3.11 and performs:
 
-1. dependency installation;
+1. dependency installation and Python source compilation;
 2. unit tests;
-3. a Streamlit application smoke test.
+3. the high-risk safety recall gate;
+4. a Streamlit application smoke test.
 
-CI does not run full DistilBERT training, call OpenAI, or download/build the RAG
-index. Those steps are expensive or nondeterministic and belong in scheduled or
-explicit evaluation workflows, not every pull request.
+The separate `RAG Evaluation` workflow runs when retrieval-related paths change or
+when manually requested. It caches the embedding model, builds an isolated Chroma
+index, enforces Hit@3 ≥ 0.80 and MRR ≥ 0.70, and checks application-level index
+health. Keeping this out of the universal fast job avoids paying the model download
+and indexing cost for unrelated UI or documentation changes.
+
+CI does not run full DistilBERT training or call OpenAI. Those steps are expensive,
+nondeterministic, or require secrets and belong in explicit evaluation workflows,
+not every pull request.
 
 ## Production migration triggers
 

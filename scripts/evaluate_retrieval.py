@@ -55,6 +55,8 @@ def main() -> None:
         default=ROOT / "evaluation" / "retrieval_cases.jsonl",
     )
     parser.add_argument("--k", type=int, default=3)
+    parser.add_argument("--min-hit-at-k", type=float, default=0.8)
+    parser.add_argument("--min-mrr", type=float, default=0.7)
     args = parser.parse_args()
     settings = Settings.from_env()
     service = RagService(
@@ -64,6 +66,15 @@ def main() -> None:
     )
     result = evaluate(load_cases(args.cases), service, k=args.k)
     print(json.dumps(result, indent=2))
+    failures = []
+    if result[f"hit_at_{args.k}"] < args.min_hit_at_k:
+        failures.append(
+            f"Hit@{args.k} {result[f'hit_at_{args.k}']:.3f} < {args.min_hit_at_k:.3f}"
+        )
+    if result["mrr"] < args.min_mrr:
+        failures.append(f"MRR {result['mrr']:.3f} < {args.min_mrr:.3f}")
+    if failures:
+        raise SystemExit("Retrieval gate failed: " + "; ".join(failures))
 
 
 if __name__ == "__main__":

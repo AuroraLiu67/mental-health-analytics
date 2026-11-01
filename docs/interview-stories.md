@@ -554,11 +554,21 @@ LLM-as-a-judge 快，但同模型、已知 variant 名称和宽泛 rubric 容易
 5. 结构化日志只保存技术元数据，不保存用户原文。
 6. GitHub Actions 每次变更运行 unit tests 和 Streamlit smoke test；不在 PR CI 中运行完整训练或真实 OpenAI 调用。
 7. 增加 Makefile，统一本地和 CI 的常见命令。
+8. 将安全 Recall 放入快速 CI；把需要下载 embedding 模型的 Hit@3/MRR 门禁拆成按路径触发的独立工作流。
 
 ### Result
 
-当前共有 20 个自动化测试，数据库和 RAG 健康检查通过，Streamlit 应用级检查为
+当前共有 28 个自动化测试，数据库和 RAG 健康检查通过，Streamlit 应用级检查为
 0 exceptions。系统页面可以展示各阶段平均延迟、成功率和 fallback rate。
+快速 CI 还执行源码编译、安全 Recall=1.0 门禁和
+Streamlit smoke test；RAG 工作流要求 Hit@3 ≥ 0.80、MRR ≥ 0.70。
+
+### CI 速度 vs 覆盖面的 Tradeoff
+
+> 如果每个 PR 都重新下载 embedding 模型并构建 Chroma，反馈会明显变慢；但完全不跑又可能
+> 让 corpus 或 metadata filter 的回归进入主分支。我把确定且便宜的安全规则评测放进每次 CI，
+> 把 RAG gate 拆成 path-filtered workflow，并缓存模型。完整 DistilBERT 训练和 OpenAI 盲评
+> 仍然显式运行，因为它们成本高、依赖外部服务，也不够确定性。
 
 ## 核心 Tradeoff
 

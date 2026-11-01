@@ -71,9 +71,11 @@ Common engineering commands are available through `make`:
 
 ```bash
 make test
+make quality-gates
 make smoke-app
 make build-index
 make eval-retrieval
+make eval-retrieval-offline  # reuse an already downloaded embedding model
 make eval-safety
 make demo-product-metrics
 make health
@@ -125,6 +127,13 @@ The first build downloads the local embedding model into `data/model_cache/`.
 The initial six-case seed evaluation currently reaches Hit@3 = 1.0 and MRR =
 0.917. These numbers validate the pipeline wiring only; the set is too small and
 too close to the seed corpus to support a broad quality claim.
+
+The executable retrieval gate fails below Hit@3 = 0.80 or MRR = 0.70. A separate
+GitHub Actions workflow builds an isolated index and runs this gate only when the
+corpus, retrieval code, embedding code, cases, or dependencies change. This keeps
+ordinary PR checks fast while still preventing silent retrieval regressions.
+The offline Make target prevents the Hugging Face client from attempting metadata
+network checks when the model is already cached.
 
 ## Run tests
 

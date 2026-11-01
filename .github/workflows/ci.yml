@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,8 +20,12 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Compile Python sources
+        run: python -m compileall -q app.py src scripts tests
       - name: Unit tests
         run: python -m pytest -q
+      - name: Safety recall gate
+        run: python scripts/evaluate_safety.py --min-high-recall 1.0
       - name: Streamlit smoke test
         env:
           MPLCONFIGDIR: /tmp/mindharbor-matplotlib

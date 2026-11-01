@@ -1,4 +1,4 @@
-.PHONY: install test smoke-app build-index eval-retrieval eval-safety demo-product-metrics health train-smoke run
+.PHONY: install test compile smoke-app build-index eval-retrieval eval-retrieval-offline eval-safety quality-gates demo-product-metrics health train-smoke run
 
 install:
 	python3 -m venv .venv
@@ -7,6 +7,9 @@ install:
 test:
 	PYTHONPYCACHEPREFIX=/tmp/mindharbor-pycache .venv/bin/python -m pytest -q
 
+compile:
+	PYTHONPYCACHEPREFIX=/tmp/mindharbor-pycache .venv/bin/python -m compileall -q app.py src scripts tests
+
 smoke-app:
 	MPLCONFIGDIR=/tmp/mindharbor-matplotlib .venv/bin/python -c 'from streamlit.testing.v1 import AppTest; app=AppTest.from_file("app.py").run(timeout=30); assert not app.exception'
 
@@ -14,10 +17,15 @@ build-index:
 	.venv/bin/python scripts/build_index.py --reset
 
 eval-retrieval:
-	.venv/bin/python scripts/evaluate_retrieval.py --k 3
+	.venv/bin/python scripts/evaluate_retrieval.py --k 3 --min-hit-at-k 0.80 --min-mrr 0.70
+
+eval-retrieval-offline:
+	HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python scripts/evaluate_retrieval.py --k 3 --min-hit-at-k 0.80 --min-mrr 0.70
 
 eval-safety:
 	.venv/bin/python scripts/evaluate_safety.py
+
+quality-gates: compile test eval-safety smoke-app
 
 demo-product-metrics:
 	.venv/bin/python scripts/generate_synthetic_product_data.py --force

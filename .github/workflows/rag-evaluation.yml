@@ -1,0 +1,52 @@
+name: RAG Evaluation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "knowledge/**"
+      - "evaluation/retrieval_cases.jsonl"
+      - "src/embedding_service.py"
+      - "src/rag_service.py"
+      - "scripts/build_index.py"
+      - "scripts/evaluate_retrieval.py"
+      - "requirements.txt"
+      - ".github/workflows/rag-evaluation.yml"
+
+concurrency:
+  group: rag-eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  retrieval-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      SENTENCE_TRANSFORMERS_HOME: ${{ github.workspace }}/.cache/huggingface
+      CHROMA_PATH: ${{ runner.temp }}/mindharbor-chroma
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface
+          key: ${{ runner.os }}-hf-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-hf-
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Build isolated seed index
+        run: python scripts/build_index.py --reset
+      - name: Enforce retrieval thresholds
+        run: >-
+          python scripts/evaluate_retrieval.py
+          --k 3
+          --min-hit-at-k 0.80
+          --min-mrr 0.70
+      - name: Application health with index
+        run: python scripts/healthcheck.py --require-index
