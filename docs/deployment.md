@@ -92,6 +92,10 @@ CI does not run full DistilBERT training or call OpenAI. Those steps are expensi
 nondeterministic, or require secrets and belong in explicit evaluation workflows,
 not every pull request.
 
+The manually triggered `Emotion Checkpoint Evaluation` workflow performs no
+training, but evaluates all held-out test examples under Python 3.11, enforces
+accuracy ≥ 0.89 and macro F1 ≥ 0.85, and uploads the evidence artifact for 30 days.
+
 ## Production migration triggers
 
 Move beyond the current single-process architecture when any of these become

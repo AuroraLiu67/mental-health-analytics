@@ -1,0 +1,39 @@
+name: Emotion Checkpoint Evaluation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  held-out-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Cache public model and dataset
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface
+          key: ${{ runner.os }}-emotion-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-emotion-
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Evaluate full held-out test split
+        run: >-
+          python scripts/evaluate_emotion_checkpoint.py
+          --cpu
+          --output-dir evaluation-artifact
+          --min-accuracy 0.89
+          --min-macro-f1 0.85
+      - name: Upload evaluation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: emotion-checkpoint-evaluation
+          path: evaluation-artifact/
+          retention-days: 30

@@ -59,6 +59,13 @@ The verified smoke run uses a balanced 48/24/24 train/validation/test subset and
 two optimization steps. Its 16.7% test accuracy validates pipeline wiring only
 and is explicitly excluded from model-quality claims.
 
+The default third-party checkpoint was separately evaluated on all 2,000 examples
+of the public `dair-ai/emotion` test split. It reached 92.7% accuracy and 88.25%
+macro F1, compared with a 34.75% majority-class baseline. Per-class recall ranged
+from 68.18% for surprise to 96.56% for sadness. The checkpoint may have been trained
+on the same dataset family, so this is benchmark reproduction rather than external
+validation and must not be described as a model trained by this project.
+
 ### Retrieval
 
 The seed evaluation reports Hit@3 and MRR on fixed cases. The current set is a

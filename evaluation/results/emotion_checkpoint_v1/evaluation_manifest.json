@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-11-01T03:00:06.003693+00:00",
+  "evaluation_type": "checkpoint_only_held_out_test",
+  "dataset_name": "dair-ai/emotion",
+  "dataset_config": "split",
+  "dataset_split": "test",
+  "dataset_fingerprint": "bd45cf0a5e0b9690",
+  "test_examples": 2000,
+  "balanced_limit_per_label": null,
+  "checkpoint": "bhadresh-savani/distilbert-base-uncased-emotion",
+  "checkpoint_label_mapping": {"0": "sadness", "1": "joy", "2": "love", "3": "anger", "4": "fear", "5": "surprise"},
+  "dataset_label_names": ["sadness", "joy", "love", "anger", "fear", "surprise"],
+  "seed": 42,
+  "batch_size": 64,
+  "max_length": 128,
+  "device": "cpu",
+  "python_version": "3.9.6",
+  "torch_version": "2.8.0",
+  "transformers_version": "4.57.6",
+  "datasets_version": "3.6.0",
+  "git_commit": "88e37e79c30f70b30de5f07b905d57a090e54013",
+  "limitations": [
+    "The dataset and checkpoint may share training provenance; this is not external validation.",
+    "The English six-class benchmark does not establish Chinese-language performance.",
+    "Text emotion labels are not clinical mental-state measurements."
+  ]
+}

@@ -188,6 +188,11 @@ tokenization、训练、测试到产物保存的完整链路。它不能作为�
 > 只有当你能提供数据集版本、held-out test set、类别分布、随机种子、模型 checkpoint
 > 和评测脚本时，才把它描述为最终测试准确率。否则改成“在项目测试集上取得约 89%”。
 
+当前已经补充一条更精确的证据：项目使用的第三方 fine-tuned DistilBERT checkpoint 在
+`dair-ai/emotion` 全量 2,000 条 test split 上复核得到 92.7% accuracy、88.25% macro
+F1，majority baseline 为 34.75%。但这只能说“独立复核了所用 checkpoint”，不能说
+“我们训练出了 92.7%”，因为 checkpoint 很可能使用过同源数据。
+
 ## 最重要的失败/转折故事
 
 ### 失败：把 VADER 当成细粒度情绪模型
@@ -242,6 +247,19 @@ tokenization、训练、测试到产物保存的完整链路。它不能作为�
 
 > 有可能，所以 accuracy 不是唯一指标。我还需要报告 macro F1、每类 recall 和 confusion
 > matrix。如果 neutral 样本很多，单看 accuracy 会高估模型能力。
+
+当前可补充的实证回答：
+
+> 完整 test split 上 majority baseline 只有 34.75%，而 checkpoint accuracy 是 92.7%。
+> 但 macro F1 为 88.25%，低于 accuracy；surprise recall 只有 68.18%，说明少数类仍明显
+> 更难。这也是我不会只展示一个总体 accuracy 的原因。
+
+### “那你简历为什么写 89%，代码却测到 92.7%？”
+
+> 89% 是原项目阶段的历史口径；92.7% 是后来用可复现脚本对默认第三方 checkpoint 做的
+> benchmark reproduction。它们不是同一个实验。新版简历应改成归因准确的表述，例如
+> “evaluated a DistilBERT checkpoint at 92.7% accuracy / 88.3% macro F1 on a
+> 2,000-example held-out benchmark”，而不是说我们从头训练获得了这个结果。
 
 ### “为什么 smoke test 只有 16.7%，是不是模型失败了？”
 

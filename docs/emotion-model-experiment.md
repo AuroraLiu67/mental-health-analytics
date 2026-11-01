@@ -3,6 +3,23 @@
 This document defines what must exist before reporting the resume's 89%
 emotion-classification accuracy.
 
+## Independent checkpoint evaluation
+
+`scripts/evaluate_emotion_checkpoint.py` evaluates the packaged fine-tuned model
+on the dataset test split without training or reading the train split. It records
+the dataset fingerprint, checkpoint mapping, majority baseline, macro and per-class
+metrics, confusion matrix, high-confidence errors, dependencies, and Git commit.
+
+The verified full run used 2,000 test examples and produced 92.7% accuracy and
+88.25% macro F1. The 34.75% majority baseline demonstrates why the result is not
+merely class-frequency prediction. However, the checkpoint and benchmark may share
+training provenance, so this remains same-origin benchmark reproduction rather than
+external validation or evidence that this project trained the checkpoint.
+
+The local evidence artifact records Python 3.9.6 because that was the available
+local virtual environment. The repository runtime contract remains Python 3.11;
+the manual CI workflow exists to reproduce the evaluation under that environment.
+
 ## Task definition
 
 - Single-label, six-class text classification

@@ -77,6 +77,7 @@ make build-index
 make eval-retrieval
 make eval-retrieval-offline  # reuse an already downloaded embedding model
 make eval-safety
+make eval-emotion-checkpoint
 make demo-product-metrics
 make health
 make train-smoke
@@ -184,6 +185,30 @@ fine-tuned checkpoint in the app.
 The verified smoke run used 48/24/24 balanced train/validation/test examples and
 only two optimization steps. Its 16.7% test accuracy is a pipeline check near
 six-class chance performance and is intentionally not a resume metric.
+
+## Evaluate the packaged DistilBERT checkpoint
+
+The app's default third-party fine-tuned checkpoint can be evaluated independently
+without retraining:
+
+```bash
+python scripts/evaluate_emotion_checkpoint.py \
+  --cpu \
+  --min-accuracy 0.89 \
+  --min-macro-f1 0.85
+```
+
+On all 2,000 examples in the public `dair-ai/emotion` test split, the verified run
+reached 92.7% accuracy and 88.25% macro F1 versus a 34.75% majority baseline.
+Surprise was the weakest class at 68.18% recall, which is why the project does not
+report accuracy alone. Results, the confusion matrix, dataset fingerprint,
+dependency versions, checkpoint label mapping, and Git commit are saved under
+`evaluation/results/emotion_checkpoint_v1/`.
+
+This is a reproduction of a third-party fine-tuned checkpoint on a likely same-origin
+benchmark—not evidence that this project trained the checkpoint, not external
+validation, and not a clinical-performance result. A manual GitHub Actions workflow
+reruns the full test under Python 3.11 and uploads the evidence artifact.
 
 ## Run the response-quality experiment
 

@@ -1,0 +1,16 @@
+{
+  "accuracy": 0.927,
+  "macro_precision": 0.8880230732280744,
+  "macro_recall": 0.8790126653780703,
+  "macro_f1": 0.882506152828781,
+  "majority_baseline_accuracy": 0.3475,
+  "improvement_over_majority_accuracy_points": 0.5795000000000001,
+  "per_class": {
+    "sadness": {"precision": 0.9689119170984456, "recall": 0.9655765920826161, "f1": 0.9672413793103448, "support": 581},
+    "joy": {"precision": 0.9492753623188406, "recall": 0.9424460431654677, "f1": 0.9458483754512635, "support": 695},
+    "love": {"precision": 0.8035714285714286, "recall": 0.8490566037735849, "f1": 0.8256880733944955, "support": 159},
+    "anger": {"precision": 0.9267399267399268, "recall": 0.92, "f1": 0.9233576642335767, "support": 275},
+    "fear": {"precision": 0.8760683760683761, "recall": 0.9151785714285714, "f1": 0.8951965065502183, "support": 224},
+    "surprise": {"precision": 0.8035714285714286, "recall": 0.6818181818181818, "f1": 0.7377049180327869, "support": 66}
+  }
+}

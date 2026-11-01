@@ -1,4 +1,4 @@
-.PHONY: install test compile smoke-app build-index eval-retrieval eval-retrieval-offline eval-safety quality-gates demo-product-metrics health train-smoke run
+.PHONY: install test compile smoke-app build-index eval-retrieval eval-retrieval-offline eval-safety eval-emotion-checkpoint quality-gates demo-product-metrics health train-smoke run
 
 install:
 	python3 -m venv .venv
@@ -36,6 +36,9 @@ health:
 
 train-smoke:
 	.venv/bin/python scripts/train_distilbert.py --smoke --cpu --output-dir models/emotion-smoke
+
+eval-emotion-checkpoint:
+	.venv/bin/python scripts/evaluate_emotion_checkpoint.py --cpu --min-accuracy 0.89 --min-macro-f1 0.85
 
 run:
 	.venv/bin/streamlit run app.py
