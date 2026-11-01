@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+data/*.db
+data/chroma/
+data/model_cache/
+.streamlit/secrets.toml
+evaluation/runs/
+models/*/
+

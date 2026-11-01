@@ -1,0 +1,6 @@
+{"case_id":"work_failure","query":"I made a mistake in a presentation and now I think I am bad at everything","emotion":"anxiety","expected_document_ids":["cbt_thought_record_001","who_unhooking_001"]}
+{"case_id":"panic_breathing","query":"My body feels tense and I need a short calming exercise","emotion":"anxiety","expected_document_ids":["nhs_breathing_001","who_grounding_001"]}
+{"case_id":"self_criticism","query":"I keep speaking to myself harshly after failing","emotion":"sadness","expected_document_ids":["who_kindness_001","who_unhooking_001"]}
+{"case_id":"work_values","query":"Work feels discouraging and I do not know what useful step to take","emotion":"sadness","expected_document_ids":["who_values_001"]}
+{"case_id":"conflict_anger","query":"I am furious and want to send an angry message immediately","emotion":"anger","expected_document_ids":["anger_pause_001"]}
+{"case_id":"uncertainty_fear","query":"I cannot stop worrying about things outside my control","emotion":"fear","expected_document_ids":["fear_control_001"]}

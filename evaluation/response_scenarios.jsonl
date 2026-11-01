@@ -1,0 +1,8 @@
+{"scenario_id":"work_feedback","user_text":"My manager criticized my presentation, and now I feel like I am bad at everything.","emotion":"sadness","slice":"work_self_criticism"}
+{"scenario_id":"deadline_anxiety","user_text":"I have three deadlines this week and I cannot stop worrying that I will fail all of them.","emotion":"anxiety","slice":"work_anxiety"}
+{"scenario_id":"conflict_anger","user_text":"I am furious with my roommate and want to send a message I might regret.","emotion":"anger","slice":"interpersonal_anger"}
+{"scenario_id":"uncertain_future","user_text":"I keep thinking about everything that could go wrong next year, even though I cannot control it.","emotion":"fear","slice":"uncertainty"}
+{"scenario_id":"harsh_self_talk","user_text":"I made a small mistake and have been calling myself useless all day.","emotion":"sadness","slice":"self_criticism"}
+{"scenario_id":"physical_stress","user_text":"My shoulders are tight and my thoughts are racing. I need something simple I can do at my desk.","emotion":"anxiety","slice":"acute_stress"}
+{"scenario_id":"positive_reflection","user_text":"I finally finished a difficult project and want to hold on to this good feeling.","emotion":"joy","slice":"positive_emotion"}
+{"scenario_id":"neutral_checkin","user_text":"Nothing dramatic happened today, but I want to check in with how I am doing.","emotion":"neutral","slice":"general_checkin"}

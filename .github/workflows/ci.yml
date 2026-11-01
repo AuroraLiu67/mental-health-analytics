@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Streamlit smoke test
+        env:
+          MPLCONFIGDIR: /tmp/mindharbor-matplotlib
+        run: |
+          python -c 'from streamlit.testing.v1 import AppTest; app=AppTest.from_file("app.py").run(timeout=30); assert not app.exception'
